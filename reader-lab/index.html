@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Стенд читалок</title>
+    <script type="module" crossorigin src="/reader-lab/assets/index-C0rFIY77.js"></script>
+    <link rel="stylesheet" crossorigin href="/reader-lab/assets/index-lA9TIzZv.css">
+  </head>
+  <body>
+    <main>
+      <h1>Стенд читалок</h1>
+      <p class="lead">
+        Выберите фото или PDF документа. Файл читается только в&nbsp;этом телефоне и&nbsp;никуда
+        не&nbsp;отправляется.
+      </p>
+
+      <label class="pick">
+        <input id="file" type="file" accept="image/*,application/pdf" />
+        <span>Выбрать файл</span>
+      </label>
+      <p id="file-info" class="muted"></p>
+
+      <section id="results"></section>
+
+      <section class="device">
+        <h2>Этот телефон</h2>
+        <dl id="device"></dl>
+        <button id="copy" type="button">Скопировать сводку без текста</button>
+        <p id="copied" class="muted" hidden>Сводка скопирована. Текста документа в ней нет.</p>
+      </section>
+    </main>
+  </body>
+</html>
