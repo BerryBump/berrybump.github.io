@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dSsE1590ieWx1KjpWv6WtCRfD8kIsHT6B7qqCoXoVU8='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--
+      Коэффициент экрана KS (D-287, правило 52; dev_guide.md, раздел 2а, п. 2).
+      Опорная ширина — 390. На телефоне уже 390 страница раскладывается шириной 390
+      и уменьшается целиком в KS раз; шире 390 ничего не увеличиваем.
+      На iPhone maximum-scale = KS, чтобы поле ввода не приближало экран (D-250);
+      на Android maximum-scale не ставим. Скрипт стоит здесь, а не в сборке,
+      чтобы сработать до первой отрисовки. Приём взят из прототипа (var KS).
+    -->
+    <script>
+      (function () {
+        var KS = 1;
+        var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform == 'MacIntel' && navigator.maxTouchPoints > 1);
+        var m = document.querySelector('meta[name=viewport]');
+        if (!m) return;
+        var touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        var sw = Math.min(screen.width || 0, screen.height || 0);
+        if (touch && sw >= 300 && sw < 390) KS = Math.ceil((sw / 390) * 10000) / 10000;
+        var c = KS < 1
+          ? 'width=390, initial-scale=' + KS + ', minimum-scale=' + KS + (ios ? ', maximum-scale=' + KS : '')
+          : 'width=device-width, initial-scale=1' + (ios ? ', maximum-scale=1' : '');
+        m.content = c + ', viewport-fit=cover';
+        if (KS < 1) document.documentElement.classList.add('ks-sm');
+        window.KS = KS;
+      })();
+    </script>
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Беремняшки" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Значок на экране «Домой» в iPhone: только PNG 180×180 -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Беремняшки</title>
+    <script type="module" crossorigin src="/assets/index-Bgb9cmOl.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cwc4meID.css">
+  <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
