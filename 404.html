@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dSsE1590ieWx1KjpWv6WtCRfD8kIsHT6B7qqCoXoVU8='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dSsE1590ieWx1KjpWv6WtCRfD8kIsHT6B7qqCoXoVU8=' 'sha256-W6lYyNqcT+PhG0AwTG7yPwRhRPEMZuRpsyVbAe2H9OA='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!--
       Коэффициент экрана KS (D-287, правило 52; dev_guide.md, раздел 2а, п. 2).
@@ -29,6 +29,18 @@
         window.KS = KS;
       })();
     </script>
+    <!--
+      Тема (D-361): «Как в телефоне», «Светлая», «Тёмная» — до первой отрисовки,
+      чтобы не мелькал светлый экран. Тот же расчёт — src/domain/theme.ts.
+    -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('berry-theme'); } catch (e) {}
+        var dark = t === 'dark' || (t !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <meta name="theme-color" content="#ffffff" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Беремняшки" />
@@ -36,8 +48,8 @@
     <!-- Значок на экране «Домой» в iPhone: только PNG 180×180 -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Беремняшки</title>
-    <script type="module" crossorigin src="/assets/index-PnCHQkC0.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DcQoFhiB.css">
+    <script type="module" crossorigin src="/assets/index-DzKILnhS.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DAE1HkLh.css">
   <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
   <body>
     <div id="root"></div>
